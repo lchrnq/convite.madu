@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Convite Especial</title>
+  <style>
+    body {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    #yes {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    #no {
+      background-color: #f44336;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>
+    “Quer sair comigo no pior encontro do mundo?”<br>
+    <small>(tem que dizer sim)</small>
+  </h1>
+
+  <div class="buttons">
+    <button id="yes" onclick="aceitou()">Sim 😄</button>
+    <button id="no" onclick="recusou()">Não 🙃</button>
+  </div>
+
+  <script>
+    let tamanho = 1;
+
+    function recusou() {
+      tamanho += 0.3;
+      const yesBtn = document.getElementById("yes");
+      yesBtn.style.transform = `scale(${tamanho})`;
+    }
+
+    function aceitou() {
+      document.body.innerHTML = `
+        <h1>🎉 ELA DISSE SIM!</h1>
+        <p>SABIA QUE DIRIA SIM</p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
